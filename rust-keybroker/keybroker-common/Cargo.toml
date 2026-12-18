@@ -1,6 +1,6 @@
 [package]
 name = "keybroker-common"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 authors = ["Veraison Project Contributors"]
 description = "Common API data types used by both server and client for the demo keybroker."

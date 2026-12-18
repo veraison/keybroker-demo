@@ -33,7 +33,7 @@ impl EmitDiagnostic for CcaDiagnostics {
             Some(cca_realm) => {
                 if cca_realm.status == ear::TrustTier::Warning {
                     match cca_realm
-                    .annotated_evidence
+                    .attester_claims
                     .get("cca-realm-initial-measurement") {
                         None => return Err(Error::Verification(
                             VerificationErrorKind::EARCCAError("No cca-realm-initial-measurement in the CCA_REALM annotated evidence claims".to_string())
@@ -146,13 +146,17 @@ pub async fn verify_with_veraison_instance<DE: EmitDiagnostic>(
         for (module, appraisal) in ear.submods.iter() {
             ear_log.push_str(format!("Appraisal for submod {}:\n", module).as_str());
             ear_log.push_str(format!("    Status: {:?}\n", appraisal.status).as_str());
-            ear_log.push_str("    Annotated Evidence:\n");
-            for (ek, ev) in appraisal.annotated_evidence.iter() {
+            ear_log.push_str("    Attester claims:\n");
+            for (ek, ev) in appraisal.attester_claims.iter() {
+                ear_log.push_str(format!("        {}: {:?}\n", ek, ev).as_str());
+            }
+            ear_log.push_str("    Verifier claims:\n");
+            for (ek, ev) in appraisal.verifier_claims.iter() {
                 ear_log.push_str(format!("        {}: {:?}\n", ek, ev).as_str());
             }
             ear_log.push_str("    Policy Claims:\n");
-            for (pk, pv) in appraisal.policy_claims.iter() {
-                ear_log.push_str(format!("        {}: {:?}\n", pk, pv).as_str());
+            for pk in appraisal.policy_ids.iter() {
+                ear_log.push_str(format!("        {}\n", pk).as_str());
             }
         }
 

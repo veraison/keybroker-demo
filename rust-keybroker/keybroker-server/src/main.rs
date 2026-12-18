@@ -155,11 +155,11 @@ async fn submit_evidence(
             } else {
                 let error_info = ErrorInformation {
                     r#type: "AttestationFailure".to_string(),
-                    detail: "The attestation result is not in policy.".to_string(),
+                    detail: "The attestation result failed policy evaluation.".to_string(),
                 };
 
                 log::info!(
-                    "Evidence submitted for challenge {}: the attestation result is not in policy.",
+                    "Evidence submitted for challenge {}: The attestation result failed policy evaluation.",
                     challenge.challenge_id
                 );
                 HttpResponse::Forbidden().json(error_info)
