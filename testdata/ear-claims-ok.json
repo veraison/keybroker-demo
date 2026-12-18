@@ -1,10 +1,10 @@
 {
   "eat_nonce": "bobW2XzHE7xt1D285JGmtAMRwCeov4WjnaY-nORMEyqKEZ0pb65qaZnpvz5EcbDOASRdiJQkwx6JeTs7HWsVBA==",
-  "eat_profile": "tag:github.com,2023:veraison/ear",
+  "eat_profile": "tag:ietf.org,2026:rats/ear#04",
   "submods": {
     "CCA_REALM": {
-      "ear.status": "warning",
-      "ear.trustworthiness-vector": {
+      "ear_status": "warning",
+      "ear_trustworthiness_vector": {
         "configuration": 0,
         "executables": 33,
         "file-system": 0,
@@ -14,7 +14,7 @@
         "sourced-data": 0,
         "storage-opaque": 0
       },
-      "ear.veraison.annotated-evidence": {
+      "ear_attester_claims": {
         "cca-realm-challenge": "bobW2XzHE7xt1D285JGmtAMRwCeov4WjnaY+nORMEyqKEZ0pb65qaZnpvz5EcbDOASRdiJQkwx6JeTs7HWsVBA==",
         "cca-realm-extensible-measurements": [
           "JNWwopbMBcvYBoxQZ8W9Rzt3Ddpq4IL+O6MKvj+aarE=",
@@ -30,7 +30,7 @@
       }
     },
     "CCA_SSD_PLATFORM": {
-      "ear.status": "affirming"
+      "ear_status": "affirming"
     }
   }
 }
